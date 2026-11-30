@@ -16,6 +16,10 @@
         packages = with pkgs; [
           opam
         ];
+        buildInputs = with pkgs; [
+          pkg-config
+          libunwind
+        ];
       };
     };
 }
