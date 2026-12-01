@@ -3,20 +3,73 @@
 version: "3"
 
 tasks:
-  dev:
-    desc: Start dune for proper LSP support; Add `>/dev/null 2>&1 &` for bg exec
+  dune:build-watch:
+    aliases: [dev]
+    desc: Build in watch mode; add `>/dev/null 2>&1 &` for bg exec
     cmd: dune build --watch
+    status:
+      - test -n "$(ps -e -o args= | grep '[d]une build --watch')"
     preconditions:
       - sh: test "$(dune --version)" = "3.25.0"
         msg: "Dune 3.25.0 is required"
-      - sh: test -z "$(ps -e -o args= | grep '[d]une build --watch')"
-        msg: "Dune already running"
 
-  gen-opam:
-    desc: (Re)generate project .opam file from dune-project
-    cmd: dune build @opam || dune promote
+  dune:build:
+    aliases: [build]
+    desc: Build the project
+    cmd: dune build
     preconditions:
       - sh: test "$(dune --version)" = "3.25.0"
         msg: "Dune 3.25.0 is required"
-      - sh: test !"$(git --version)" || test "$(git diff dune-project)"
-        msg: "dune-project is unchanged"
+
+  opam:install:
+    desc: Install new or changed dependencies into the project-local switch
+    cmd: opam install . --switch=. --deps-only --with-dev-setup
+    preconditions:
+      - sh: test -d _opam
+        msg: "Project-local switch is required"
+
+  opam:generate:
+    desc: (Re)generate .opam file from dune-project
+    cmd: dune build @opam || dune promote ./hexophthalma-server.opam
+    sources: ["./dune-project"]
+    generates: ["./hexophthalma-server.opam"]
+    preconditions:
+      - sh: test "$(dune --version)" = "3.25.0"
+        msg: "Dune 3.25.0 is required"
+
+  opam:generate-locked:
+    desc: (Re)generate .opam.locked file
+    cmd: opam lock --switch=. ./hexophthalma-server.opam
+    generates: ["./hexophthalma-server.opam.locked"]
+    preconditions:
+      - sh: command -v opam
+        msg: "opam is required"
+      - sh: test -d _opam
+        msg: "Project-local switch is required"
+
+  opam:switch:create-dev:
+    desc: Create project-local opam switch with dev tools
+    cmds:
+      - task: opam:switch:create
+        vars: { FLAGS: --with-dev-setup }
+
+  opam:switch:create-ci:
+    desc: Create project-local opam switch from lock file
+    preconditions:
+      - sh: test -f hexophthalma-server.opam.locked
+        msg: "Lock file is missing"
+    cmds:
+      - task: opam:switch:create
+        vars: { FLAGS: --locked --yes }
+
+  opam:switch:create:
+    internal: true
+    cmd: >-
+      opam switch create .
+      ocaml-variants.5.5.2+options ocaml-option-fp ocaml-option-tsan
+      --deps-only {{.FLAGS}}
+    preconditions:
+      - sh: command -v opam
+        msg: "opam is required"
+      - sh: test ! -d _opam
+        msg: "Project-local switch exists"
