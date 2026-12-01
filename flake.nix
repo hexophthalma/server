@@ -31,6 +31,7 @@
           task
           yaml-language-server
           codebook
+          markdownlint-cli2
         ];
         buildInputs = with pkgs; [
           pkg-config
