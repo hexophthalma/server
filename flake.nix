@@ -30,6 +30,7 @@
           opam
           task
           yaml-language-server
+          codebook
         ];
         buildInputs = with pkgs; [
           pkg-config
