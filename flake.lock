@@ -1,5 +1,18 @@
 {
   "nodes": {
+    "go-task": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1790886117,
+        "narHash": "sha256-/QvV+2JrkzC0IEQUWW8HkU7TvWruLzdhPf86emNKbQI=",
+        "type": "tarball",
+        "url": "https://github.com/go-task/task/releases/latest/download/task_linux_amd64.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://github.com/go-task/task/releases/latest/download/task_linux_amd64.tar.gz"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1795234589,
@@ -18,6 +31,7 @@
     },
     "root": {
       "inputs": {
+        "go-task": "go-task",
         "nixpkgs": "nixpkgs"
       }
     }
