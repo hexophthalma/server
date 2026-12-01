@@ -6,11 +6,11 @@ maintainer: ["Vladimir Kidiaev krios2146@gmail.com"]
 authors: ["Vladimir Kidiaev krios2146@gmail.com"]
 license: "BSD-3-Clause"
 depends: [
-  "ocaml" {>= "5.5.2"}
-  "dune" {>= "3.25" & build}
-  "ocaml-lsp-server" {dev}
-  "ocamlformat" {dev}
-  "odoc" {with-doc}
+  "ocaml" {= "5.5.2"}
+  "dune" {>= "3.25" & "3.25" = build}
+  "ocaml-lsp-server" {with-dev-setup & = "1.28.1"}
+  "ocamlformat" {with-dev-setup & = "0.29.0"}
+  "odoc" {with-doc & = "3.2.2"}
 ]
 build: [
   ["dune" "subst"] {dev}

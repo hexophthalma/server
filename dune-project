@@ -20,8 +20,19 @@
  (synopsis "HTTP/1.1 Server implementation")
  (depends
   (ocaml
-   (>= 5.5.2))
-  (dune :build)
-  (ocaml-lsp-server :dev)
-  (ocamlformat :dev)
-  (odoc :with-doc)))
+   (= 5.5.2))
+  (dune
+   (and
+    (= 3.25 :build)))
+  (ocaml-lsp-server
+   (and
+    :with-dev-setup
+    (= 1.28.1)))
+  (ocamlformat
+   (and
+    :with-dev-setup
+    (= 0.29.0)))
+  (odoc
+   (and
+    :with-doc
+    (= 3.2.2)))))
