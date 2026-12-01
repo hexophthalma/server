@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+
+version: "3"
+
+tasks:
+  dev:
+    desc: Start dune for proper LSP support; Add `>/dev/null 2>&1 &` for bg exec
+    cmd: dune build --watch
+    preconditions:
+      - sh: test "$(dune --version)" = "3.25.0"
+        msg: "Dune 3.25.0 is required"
+      - sh: test -z "$(ps -e -o args= | grep '[d]une build --watch')"
+        msg: "Dune already running"
+
+  gen-opam:
+    desc: (Re)generate project .opam file from dune-project
+    cmd: dune build @opam || dune promote
+    preconditions:
+      - sh: test "$(dune --version)" = "3.25.0"
+        msg: "Dune 3.25.0 is required"
+      - sh: test !"$(git --version)" || test "$(git diff dune-project)"
+        msg: "dune-project is unchanged"
