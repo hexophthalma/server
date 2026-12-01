@@ -39,3 +39,4 @@ setup.log
 _opam/
 
 .direnv
+.task
