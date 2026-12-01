@@ -1,0 +1,89 @@
+opam-version: "2.0"
+name: "hexophthalma-server"
+version: "0.1.0"
+synopsis: "HTTP/1.1 Server implementation"
+maintainer: "Vladimir Kidiaev krios2146@gmail.com"
+authors: "Vladimir Kidiaev krios2146@gmail.com"
+license: "BSD-3-Clause"
+depends: [
+  "astring" {= "0.8.5" & with-dev-setup}
+  "base" {= "v0.17.3" & with-dev-setup}
+  "base-bigarray" {= "base"}
+  "base-domains" {= "base"}
+  "base-effects" {= "base"}
+  "base-nnp" {= "base"}
+  "base-threads" {= "base"}
+  "base-unix" {= "base"}
+  "camlp-streams" {= "5.0.1" & with-dev-setup}
+  "chrome-trace" {= "3.25.0" & with-dev-setup}
+  "cmdliner" {= "2.1.2" & with-dev-setup}
+  "compiler-cloning" {= "enabled"}
+  "conf-pkg-config" {= "5"}
+  "conf-unwind" {= "0"}
+  "csexp" {= "1.5.2" & with-dev-setup}
+  "dune" {= "3.25.0" & with-dev-setup}
+  "dune-build-info" {= "3.25.0" & with-dev-setup}
+  "dune-configurator" {= "3.25.0" & with-dev-setup}
+  "dune-rpc" {= "3.25.0" & with-dev-setup}
+  "dyn" {= "3.25.0" & with-dev-setup}
+  "either" {= "1.0.0" & with-dev-setup}
+  "fiber" {= "3.7.0" & with-dev-setup}
+  "fix" {= "20250919" & with-dev-setup}
+  "fpath" {= "0.7.3" & with-dev-setup}
+  "fs-io" {= "3.25.0" & with-dev-setup}
+  "jsonrpc" {= "1.28.1" & with-dev-setup}
+  "lsp" {= "1.28.1" & with-dev-setup}
+  "menhir" {= "20260209" & with-dev-setup}
+  "menhirCST" {= "20260209" & with-dev-setup}
+  "menhirGLR" {= "20260209" & with-dev-setup}
+  "menhirLib" {= "20260209" & with-dev-setup}
+  "menhirSdk" {= "20260209" & with-dev-setup}
+  "merlin-lib" {= "5.9.1-505" & with-dev-setup}
+  "ocaml" {= "5.5.2"}
+  "ocaml-compiler" {= "5.5.2"}
+  "ocaml-index" {= "5.9.1-505" & with-dev-setup}
+  "ocaml-lsp-server" {= "1.28.1" & with-dev-setup}
+  "ocaml-option-fp" {= "1"}
+  "ocaml-option-tsan" {= "1"}
+  "ocaml-variants" {= "5.5.2+options"}
+  "ocaml-version" {= "4.1.6" & with-dev-setup}
+  "ocaml_intrinsics_kernel" {= "v0.17.3" & with-dev-setup}
+  "ocamlbuild" {= "0.16.1" & with-dev-setup}
+  "ocamlc-loc" {= "3.25.0" & with-dev-setup}
+  "ocamlfind" {= "1.9.9~preview" & with-dev-setup}
+  "ocamlformat" {= "0.29.0" & with-dev-setup}
+  "ocamlformat-lib" {= "0.29.0" & with-dev-setup}
+  "ocamlformat-rpc-lib" {= "0.29.0" & with-dev-setup}
+  "ocp-indent" {= "1.10.0" & with-dev-setup}
+  "ordering" {= "3.25.0" & with-dev-setup}
+  "pp" {= "2.0.0" & with-dev-setup}
+  "ppx_yojson_conv_lib" {= "v0.17.0" & with-dev-setup}
+  "re" {= "1.14.0" & with-dev-setup}
+  "sexplib0" {= "v0.17.0" & with-dev-setup}
+  "spawn" {= "v0.17.0" & with-dev-setup}
+  "stdio" {= "v0.17.0" & with-dev-setup}
+  "stdune" {= "3.25.0" & with-dev-setup}
+  "top-closure" {= "3.25.0" & with-dev-setup}
+  "topkg" {= "1.1.1" & with-dev-setup}
+  "uucp" {= "18.0.0" & with-dev-setup}
+  "uuseg" {= "18.0.0" & with-dev-setup}
+  "uutf" {= "1.0.4" & with-dev-setup}
+  "xdg" {= "3.25.0" & with-dev-setup}
+  "yojson" {= "3.0.0" & with-dev-setup}
+]
+build: [
+  ["dune" "subst"] {dev}
+  [
+    "dune"
+    "build"
+    "-p"
+    name
+    "-j"
+    jobs
+    "@install"
+    "@runtest" {with-test}
+    "@doc" {with-doc}
+  ]
+]
+dev-repo: "git+https://forgejo.krios2146.dev/hexophthalma/server.git"
+x-maintenance-intent: ["(latest)"]
