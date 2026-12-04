@@ -39,4 +39,8 @@
   (odoc
    (and
     :with-doc
-    (= 3.2.2)))))
+    (= 3.2.2)))
+  (alcotest
+   (and
+    :with-test
+    (= 1.10.2)))))
