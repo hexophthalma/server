@@ -6,7 +6,10 @@ tasks:
   dune:build-watch:
     aliases: [dev]
     desc: Build in watch mode; add `>/dev/null 2>&1 &` for bg exec
-    cmd: dune build --watch
+    cmds:
+      - task: dune:clean
+      - task: dune:build
+        vars: { .FLAGS: --watch }
     status:
       - test -n "$(ps -e -o args= | grep '[d]une build --watch')"
     preconditions:
@@ -16,7 +19,40 @@ tasks:
   dune:build:
     aliases: [build]
     desc: Build the project
-    cmd: dune build
+    cmds:
+      - task: dune:clean
+      - dune build {{.FLAGS}}
+    status:
+      - test -n "$(ps -e -o args= | grep '[d]une build --watch')"
+    preconditions:
+      - sh: test "$(dune --version)" = "3.25.0"
+        msg: "Dune 3.25.0 is required"
+
+  dune:test:
+    aliases: [test]
+    desc: Run tests
+    cmds:
+      - task: dune:stop
+      - task: dune:clean
+      - dune test --force
+    preconditions:
+      - sh: test "$(dune --version)" = "3.25.0"
+        msg: "Dune 3.25.0 is required"
+
+  dune:stop:
+    aliases: [dev-stop]
+    desc: Stop dune in watch mode
+    status:
+      - test -z "$(ps -e -o args= | grep '[d]une build --watch')"
+    cmd: env kill "$(ps -e -o args,pid | grep '[d]une build --watch' | awk '{print $NF}')"
+    preconditions:
+      - sh: command -v kill
+        msg: "kill is required"
+
+  dune:clean:
+    aliases: [clean]
+    desc: Clean project
+    cmd: dune clean
     preconditions:
       - sh: test "$(dune --version)" = "3.25.0"
         msg: "Dune 3.25.0 is required"
