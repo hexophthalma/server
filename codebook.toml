@@ -1,1 +1,2 @@
 words = ["Caml", "hexophthalma", "opam", "tsan", "une"]
+ignore_paths = ["LICENSE", "RFC9112.txt"]
