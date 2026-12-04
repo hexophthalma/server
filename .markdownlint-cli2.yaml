@@ -1,0 +1,4 @@
+config:
+  line-length: true
+  no-bare-urls: false
+  link-image-style: false

@@ -1,0 +1,3 @@
+(library
+ (public_name hexophthalma-server)
+ (name hexophthalma_server))
