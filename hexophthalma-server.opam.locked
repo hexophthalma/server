@@ -87,3 +87,5 @@ build: [
 ]
 dev-repo: "git+https://forgejo.krios2146.dev/hexophthalma/server.git"
 x-maintenance-intent: ["(latest)"]
+homepage: "https://forgejo.krios2146.dev/hexophthalma/server"
+bug-reports: "https://forgejo.krios2146.dev/hexophthalma/server/issues"
