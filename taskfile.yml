@@ -23,7 +23,7 @@ tasks:
 
   opam:install:
     desc: Install new or changed dependencies into the project-local switch
-    cmd: opam install . --switch=. --deps-only --with-dev-setup
+    cmd: opam install . --switch=. --deps-only --with-dev-setup --with-test
     preconditions:
       - sh: test -d _opam
         msg: "Project-local switch is required"
@@ -51,7 +51,7 @@ tasks:
     desc: Create project-local opam switch with dev tools
     cmds:
       - task: opam:switch:create
-        vars: { FLAGS: --with-dev-setup }
+        vars: { FLAGS: --with-dev-setup --with-test }
 
   opam:switch:create-ci:
     desc: Create project-local opam switch from lock file
